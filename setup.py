@@ -7,11 +7,14 @@ from setuptools import setup, find_packages
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
-with open("requirements.txt", "r", encoding="utf-8") as fh:
-    requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
+try:
+    with open("requirements.txt", "r", encoding="utf-8") as fh:
+        requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
+except FileNotFoundError:
+    requirements = ["boto3>=1.26.0", "mcp>=1.0.0"]
 
 setup(
-    name="aws-athena-mcp",
+    name="iflow-mcp_aws-athena-mcp",
     version="1.0.0",
     author="AWS Athena MCP Team",
     author_email="",
@@ -46,7 +49,7 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "athena-mcp=athena_mcp.server:main",
+            "iflow-mcp_aws-athena-mcp=athena_mcp.server:main",
         ],
     },
     include_package_data=True,
